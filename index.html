@@ -287,7 +287,6 @@
         <button class="tab-btn active" data-tab="latihan" onclick="switchTab('latihan')">1. Ruang Latihan & Ujian</button>
         <button class="tab-btn" data-tab="hasil" onclick="switchTab('hasil')">2. Evaluasi & Rekap Nilai</button>
         <button class="tab-btn" data-tab="strategi" onclick="switchTab('strategi')">3. Clue & Strategi Grammar</button>
-        <button class="tab-btn" data-tab="editor" onclick="switchTab('editor')">4. Editor Soal & Export HTML</button>
       </div>
     </div>
   </header>
@@ -470,119 +469,6 @@
         <h3 style="margin-top:0;">Ciri-Ciri Grammar Sering Keluar di TOEFL</h3>
         <input type="text" id="grammarSearch" placeholder="Cari topik grammar (misal: agreement, passive, parallel, clause, adverb)..." oninput="filterGrammarCards()" style="margin-bottom:12px;" />
         <div id="grammarList" class="grid-2"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: EDITOR SOAL & EXPORT HTML -->
-    <section id="tab-editor" class="panel">
-      <div class="card">
-        <h2 style="margin-top:0;">Editor Soal & Export File <code>index.html</code> untuk GitHub / Netlify</h2>
-        <p class="muted">Tambah soal baru atau edit soal yang sudah ada lewat form ini. Setelah selesai, klik <strong>Download index.html (Siap GitHub/Netlify)</strong> lalu unggah menimpa file <code>index.html</code> di repositori GitHub-mu.</p>
-
-        <div class="row-actions" style="margin-bottom:14px;">
-          <button class="btn btn-success" onclick="exportUpdatedHtml()">Download index.html (Siap GitHub/Netlify)</button>
-          <button class="btn btn-outline" onclick="clearEditorForm()">Bersihkan Form / Mode Tambah Baru</button>
-        </div>
-
-        <form id="questionEditorForm" onsubmit="saveQuestionFromForm(event)">
-          <input type="hidden" id="editId" />
-          <div class="grid-4">
-            <div>
-              <label for="edCategory">Kategori</label>
-              <select id="edCategory" required>
-                <option value="Structure">Structure</option>
-                <option value="Written Expression">Written Expression</option>
-                <option value="Reading Comprehension">Reading Comprehension</option>
-              </select>
-            </div>
-            <div>
-              <label for="edDiff">Tingkat Kesulitan</label>
-              <select id="edDiff" required>
-                <option value="Easy">Easy</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
-              </select>
-            </div>
-            <div>
-              <label for="edSource">Sumber Soal</label>
-              <select id="edSource" required>
-                <option value="PDF">Asli Modul UNNES (PDF)</option>
-                <option value="AI">Latihan Tambahan (AI)</option>
-              </select>
-            </div>
-            <div>
-              <label for="edAnswer">Kunci Jawaban</label>
-              <select id="edAnswer" required>
-                <option value="A">A</option>
-                <option value="B">B</option>
-                <option value="C">C</option>
-                <option value="D">D</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="margin-top:12px;">
-            <label for="edPassage">Teks Bacaan (Opsional — khusus Reading Comprehension)</label>
-            <textarea id="edPassage" placeholder="Kosongkan jika bukan soal Reading..."></textarea>
-          </div>
-
-          <div style="margin-top:12px;">
-            <label for="edPrompt">Pertanyaan / Kalimat Soal</label>
-            <textarea id="edPrompt" required placeholder="Tulis kalimat soal TOEFL..."></textarea>
-          </div>
-
-          <div class="grid-2" style="margin-top:12px;">
-            <div><label for="edOptA">Pilihan A</label><input type="text" id="edOptA" required /></div>
-            <div><label for="edOptB">Pilihan B</label><input type="text" id="edOptB" required /></div>
-            <div><label for="edOptC">Pilihan C</label><input type="text" id="edOptC" required /></div>
-            <div><label for="edOptD">Pilihan D</label><input type="text" id="edOptD" required /></div>
-          </div>
-
-          <div class="grid-2" style="margin-top:12px;">
-            <div><label for="edTranslation">Terjemahan Kalimat</label><input type="text" id="edTranslation" required /></div>
-            <div><label for="edPattern">Pola Kalimat & Grammar Utama</label><input type="text" id="edPattern" required /></div>
-          </div>
-
-          <div style="margin-top:12px;">
-            <label for="edClue">Clue Pola Kalimat (Muncul saat tombol Clue diklik)</label>
-            <input type="text" id="edClue" required />
-          </div>
-
-          <div style="margin-top:12px;">
-            <label for="edExplanation">Pembahasan Lengkap & Analisis Pilihan A–D</label>
-            <textarea id="edExplanation" required></textarea>
-          </div>
-
-          <div style="margin-top:12px;">
-            <label for="edQuickStrategy">TOEFL Quick Strategy (Langkah Cepat & Kesalahan Dihindari)</label>
-            <input type="text" id="edQuickStrategy" required />
-          </div>
-
-          <div class="row-actions">
-            <button type="submit" class="btn btn-primary">Simpan Soal ke Bank Soal</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0;">Daftar Soal di Bank Soal (<span id="bankCountLabel">0</span>)</h3>
-        <input type="text" id="bankSearch" placeholder="Cari soal berdasarkan ID, kata kunci, atau kategori..." oninput="renderBankTable()" style="margin-bottom:12px;" />
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Sumber</th>
-                <th>Kategori</th>
-                <th>Level</th>
-                <th>Soal</th>
-                <th>Kunci</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="bankTableBody"></tbody>
-          </table>
-        </div>
       </div>
     </section>
   </main>
@@ -2968,7 +2854,6 @@
         applyFilters(false);
       }
       renderGrammarCards();
-      renderBankTable();
       renderStats();
       renderQuestion();
       renderResultsPage();
@@ -3001,7 +2886,6 @@
         p.classList.toggle("active", p.id === "tab-" + tabName);
       });
       if (tabName === "hasil") renderResultsPage();
-      if (tabName === "editor") renderBankTable();
     }
 
     function changeMode() {
@@ -3370,126 +3254,6 @@
 
     function filterGrammarCards() {
       renderGrammarCards(document.getElementById("grammarSearch").value);
-    }
-
-    function saveQuestionFromForm(e) {
-      e.preventDefault();
-      const existingId = document.getElementById("editId").value;
-      const item = {
-        id: existingId || ("CUSTOM-" + Date.now().toString().slice(-5)),
-        source: document.getElementById("edSource").value,
-        category: document.getElementById("edCategory").value,
-        difficulty: document.getElementById("edDiff").value,
-        passage: document.getElementById("edPassage").value.trim(),
-        prompt: document.getElementById("edPrompt").value.trim(),
-        options: {
-          A: document.getElementById("edOptA").value.trim(),
-          B: document.getElementById("edOptB").value.trim(),
-          C: document.getElementById("edOptC").value.trim(),
-          D: document.getElementById("edOptD").value.trim()
-        },
-        answer: document.getElementById("edAnswer").value,
-        translation: document.getElementById("edTranslation").value.trim(),
-        pattern: document.getElementById("edPattern").value.trim(),
-        clue: document.getElementById("edClue").value.trim(),
-        explanation: document.getElementById("edExplanation").value.trim(),
-        quickStrategy: document.getElementById("edQuickStrategy").value.trim()
-      };
-
-      const idx = state.bank.findIndex(q => q.id === existingId);
-      if (idx >= 0) {
-        state.bank[idx] = item;
-      } else {
-        state.bank.unshift(item);
-      }
-
-      saveState();
-      clearEditorForm();
-      renderBankTable();
-      applyFilters(false);
-      alert("Soal berhasil disimpan! Klik 'Download index.html (Siap GitHub/Netlify)' untuk mengunduh file HTML terbaru.");
-    }
-
-    function editQuestion(id) {
-      const q = state.bank.find(item => item.id === id);
-      if (!q) return;
-      document.getElementById("editId").value = q.id;
-      document.getElementById("edCategory").value = q.category;
-      document.getElementById("edDiff").value = q.difficulty;
-      document.getElementById("edSource").value = q.source;
-      document.getElementById("edAnswer").value = q.answer;
-      document.getElementById("edPassage").value = q.passage || "";
-      document.getElementById("edPrompt").value = q.prompt;
-      document.getElementById("edOptA").value = q.options.A;
-      document.getElementById("edOptB").value = q.options.B;
-      document.getElementById("edOptC").value = q.options.C;
-      document.getElementById("edOptD").value = q.options.D;
-      document.getElementById("edTranslation").value = q.translation;
-      document.getElementById("edPattern").value = q.pattern;
-      document.getElementById("edClue").value = q.clue;
-      document.getElementById("edExplanation").value = q.explanation;
-      document.getElementById("edQuickStrategy").value = q.quickStrategy;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function deleteQuestion(id) {
-      if (!confirm("Hapus soal " + id + " dari bank soal?")) return;
-      state.bank = state.bank.filter(q => q.id !== id);
-      saveState();
-      renderBankTable();
-      applyFilters(false);
-    }
-
-    function clearEditorForm() {
-      document.getElementById("questionEditorForm").reset();
-      document.getElementById("editId").value = "";
-    }
-
-    function renderBankTable() {
-      const kw = (document.getElementById("bankSearch")?.value || "").trim().toLowerCase();
-      const tbody = document.getElementById("bankTableBody");
-      if (!tbody) return;
-
-      const filtered = state.bank.filter(q =>
-        !kw || (q.id + q.category + q.difficulty + q.prompt + q.pattern).toLowerCase().includes(kw)
-      );
-
-      document.getElementById("bankCountLabel").textContent = `${filtered.length} / ${state.bank.length} soal`;
-      tbody.innerHTML = "";
-      filtered.forEach(q => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${q.id}</strong></td>
-          <td>${q.source === "PDF" ? "Modul UNNES" : "Tambahan"}</td>
-          <td>${q.category}</td>
-          <td>${q.difficulty}</td>
-          <td>${q.prompt.replace(/\*\*/g, "")}</td>
-          <td><strong>${q.answer}</strong></td>
-          <td>
-            <button class="btn btn-outline btn-sm" onclick="editQuestion('${q.id}')">Edit</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">Hapus</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function exportUpdatedHtml() {
-      const serializedBank = JSON.stringify(state.bank, null, 2);
-      let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      fullHtml = fullHtml.replace(
-        /const INITIAL_BANK = \[[\s\S]*?\n    \];/,
-        `const INITIAL_BANK = ${serializedBank};`
-      );
-      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
     }
 
     window.addEventListener("DOMContentLoaded", loadState);
